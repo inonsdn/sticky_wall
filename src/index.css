@@ -1,0 +1,512 @@
+:root {
+    --toolbar-h: 52px;
+    --bg: #f3f4f6;
+    --grid: #dfe3e8;
+    --ink: #1f2937;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ---- toolbar ---- */
+.toolbar {
+    height: var(--toolbar-h);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    z-index: 30;
+    user-select: none;
+    font-family: "Patrick Hand", cursive;
+}
+
+.brand {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ink);
+    margin-right: 6px;
+}
+
+.toolbar button {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: var(--ink);
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-family: "Patrick Hand", cursive;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.toolbar button:hover {
+    background: #f9fafb;
+}
+
+/* hamburger */
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 38px;
+    height: 34px;
+    padding: 0 !important;
+}
+
+.hamburger span {
+    display: block;
+    height: 2.5px;
+    width: 18px;
+    margin: 0 auto;
+    background: var(--ink);
+    border-radius: 2px;
+}
+
+/* menu dropdown */
+.menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+}
+
+.menu {
+    position: absolute;
+    top: calc(var(--toolbar-h) + 6px);
+    left: 10px;
+    z-index: 40;
+    min-width: 230px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    padding: 8px;
+    font-family: "Patrick Hand", cursive;
+}
+
+.menu__item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-family: "Patrick Hand", cursive;
+    font-size: 17px;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.menu__item:hover {
+    background: #f3f4f6;
+}
+
+.menu__sep {
+    height: 1px;
+    background: #eceef1;
+    margin: 8px 4px;
+}
+
+.menu__label {
+    font-size: 15px;
+    color: #6b7280;
+    padding: 0 10px 6px;
+}
+
+.menu__zoom {
+    font-size: 15px;
+    color: #6b7280;
+    padding: 2px 10px;
+}
+
+/* color picker (wheel + presets) */
+.cpick {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 8px;
+}
+
+.cpick__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 220px;
+}
+
+.cpick__wrap {
+    position: relative;
+    display: inline-flex;
+    line-height: 0;
+}
+
+.cpick__rm {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: none;
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    display: none;
+}
+
+.cpick__wrap:hover .cpick__rm {
+    display: block;
+}
+
+.cpick__add-dot {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px dotted #94a3b8;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.cpick__add-dot:hover {
+    border-color: #475569;
+    color: #1f2937;
+    background: #f3f4f6;
+}
+
+.cpick__add-dot input[type="color"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.cpick__add-icon {
+    font-size: 15px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+
+.spacer {
+    flex: 1;
+}
+
+.zoom-readout {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    color: #6b7280;
+    width: 44px;
+    text-align: right;
+}
+
+.color-pick {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 4px;
+}
+
+.color-pick__label {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    padding: 0;
+}
+
+.swatch--active {
+    border-color: #111827;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111827;
+}
+
+/* ---- surface (infinite canvas) ---- */
+.surface {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--grid) 1.4px, transparent 1.4px);
+    cursor: grab;
+    touch-action: none;
+}
+
+.surface:active {
+    cursor: grabbing;
+}
+
+.world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    width: 0;
+    height: 0;
+}
+
+.empty-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #9ca3af;
+    font-family: "Patrick Hand", cursive;
+    font-size: 19px;
+    pointer-events: none;
+    text-align: center;
+}
+
+/* ---- sticky note ---- */
+.note {
+    position: absolute;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+}
+
+.note--selected {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.note__bar {
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    cursor: move;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.note__pin {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    margin-top: -4px;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+.note__pin svg {
+    display: block;
+}
+
+.note__bar-right {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.note__link {
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    line-height: 1;
+    cursor: crosshair;
+    padding: 0 2px;
+    opacity: 0.7;
+}
+
+.note__link:hover {
+    opacity: 1;
+}
+
+.note__del {
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: rgba(0, 0, 0, 0.45);
+    padding: 0 2px;
+}
+
+.note__del:hover {
+    color: #b91c1c;
+}
+
+.note__palette {
+    position: absolute;
+    top: 28px;
+    left: 6px;
+    background: #fff;
+    padding: 8px 4px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.note__palette-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.note__palette-label {
+    font-family: "Patrick Hand", cursive;
+    font-size: 14px;
+    color: #6b7280;
+    width: 30px;
+    flex: 0 0 auto;
+    padding-top: 2px;
+}
+
+.note__text {
+    flex: 1;
+    border: none;
+    background: transparent;
+    resize: none;
+    outline: none;
+    padding: 8px;
+    font-family: "Patrick Hand", "Comic Sans MS", cursive;
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--ink);
+    overflow: auto;
+    width: 100%;
+}
+
+.note__text--view {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.note__hint {
+    color: rgba(0, 0, 0, 0.35);
+}
+
+/* ---- ropes (connectors) ---- */
+.ropes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* Let pan/clicks pass through the empty SVG; hit-lines opt back in. */
+    pointer-events: none;
+}
+
+.rope-hit {
+    pointer-events: stroke;
+    cursor: pointer;
+}
+
+.rope-handle {
+    pointer-events: all;
+    cursor: grab;
+}
+
+.rope-handle:active {
+    cursor: grabbing;
+}
+
+.rope-bar {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    max-width: 230px;
+    background: #fff;
+    padding: 5px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    z-index: 50;
+}
+
+.rope-bar .swatch {
+    width: 18px;
+    height: 18px;
+}
+
+.rope-bar__btn svg {
+    display: block;
+    color: var(--ink);
+}
+
+.rope-bar__btn {
+    border: 1px solid transparent;
+    background: #f3f4f6;
+    border-radius: 6px;
+    width: 28px;
+    height: 26px;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.rope-bar__btn:hover {
+    background: #e5e7eb;
+}
+
+.rope-bar__btn--active {
+    background: #dbeafe;
+    border-color: #2563eb;
+}
+
+.rope-bar__btn--del:hover {
+    background: #fee2e2;
+}
+
+.rope-bar__sep {
+    width: 1px;
+    height: 18px;
+    background: #e5e7eb;
+    margin: 0 2px;
+}
+
+.note__resize {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, 0.25) 50%);
+    border-bottom-right-radius: 6px;
+}
